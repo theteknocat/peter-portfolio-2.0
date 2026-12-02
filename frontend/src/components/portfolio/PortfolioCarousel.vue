@@ -13,6 +13,8 @@ import type { PortfolioImage, PortfolioSlideEntry } from '@/types/portfolio'
 const props = defineProps<{
   images: PortfolioSlideEntry[]
   slug: string
+  /** Content type folder under /images/content/. */
+  type?: string
 }>()
 
 /** The scrollable track element — bound via the matching `ref="track"`. */
@@ -146,7 +148,7 @@ const slides = computed(() => props.images.map(normalizeSlide))
 
 /** Build the served URL for a screenshot from its bare filename. */
 function imageUrl(src: string): string {
-  return `/images/content/portfolio/${props.slug}/${src}`
+  return `/images/content/${props.type ?? 'portfolio'}/${props.slug}/${src}`
 }
 
 /** Smooth-scroll to a slide by index, clamped to the valid range. */

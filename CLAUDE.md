@@ -102,6 +102,7 @@ Page navigation is tracked automatically; don't call `umami.track()` for pagevie
 
 - Plain clicks: `data-umami-event="name"` (+ `data-umami-event-<prop>` for properties) in the template.
 - Script-driven events (drag, game state): `trackEvent()` from `@/utils/analytics` (SSR/ad-block safe).
+- `app-download` (props `app`, `link`) and `app-source` (prop `app`) on the app detail buttons.
 - Current events: `clippy-dismiss`, `clippy-summon`, `skills-tier` (prop `tier`), `skills-shuffle`,
   `skills-reset`, `skills-drag`, `skills-solved` (manual puzzle completion only, not Reset).
 
@@ -211,6 +212,18 @@ sibling `.md` as the body — `PageHandler` calls the same method for sections a
 portfolio/article items, so this applies uniformly across both. Don't inline `body: |-` in the
 yaml for markdown content — that pattern only exists for `home-intro.yaml`'s non-markdown `intro`
 template. See `content/sections/portfolio/intro.yaml` + `intro.md` for the reference example.
+
+---
+
+## Apps & AI pages
+
+`/apps` (index) and `/apps/:slug` (modal detail, same pattern as portfolio) are driven by
+`content/apps/{slug}.yaml` + sibling `.md`, listed in `content/manifests/apps.yaml`; layouts in
+`api/layouts/apps.yaml`. Promotional detail view is `AppView.vue` (features with Lucide `icon` names
+mapped in that file, carousel via `type="apps"`, "built with AI" note). Download buttons point at
+GitHub `/releases/latest`, so no version number is stored. `/ai` is a text page from
+`content/sections/ai/`. Home gets `featured-apps` via `content/sections/home/featured-apps.yaml`.
+Screenshots: `frontend/public/images/content/apps/{slug}/`. Plan: `docs/apps-and-learning-plan.md`.
 
 ---
 
