@@ -49,14 +49,28 @@ async function injectStructuredData(outDir: string): Promise<void> {
     knowsAbout: (skills?.skills as Array<{ label: string }> | undefined)?.map((s) => s.label),
   })
 
-  for (const type of ['portfolio', 'articles'] as const) {
+  for (const type of ['apps', 'portfolio', 'articles'] as const) {
     const page = await fetchPage(type)
     const items = page.sections.find((s) => Array.isArray(s.items))?.items ?? []
 
     for (const item of items) {
       const url = `${SITE_URL}/${type}/${item.slug}`
       const jsonLd =
-        type === 'portfolio'
+        type === 'apps'
+          ? {
+              '@context': 'https://schema.org',
+              '@type': 'SoftwareApplication',
+              name: item.title,
+              description: item.summary ?? item.tagline,
+              url,
+              applicationCategory: 'UtilitiesApplication',
+              operatingSystem: (item.platforms as string[] | undefined)?.join(', '),
+              downloadUrl: (item.downloads as Array<{ url: string }> | undefined)?.[0]?.url,
+              license: item.license === 'MIT' ? 'https://opensource.org/license/mit' : undefined,
+              offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+              author: AUTHOR,
+            }
+          : type === 'portfolio'
           ? {
               '@context': 'https://schema.org',
               '@type': 'CreativeWork',
@@ -84,7 +98,7 @@ async function injectStructuredData(outDir: string): Promise<void> {
 /** Add `/portfolio/{slug}` and `/articles/{slug}` for every item so vite-ssg prerenders them. */
 async function includedRoutes(paths: string[]): Promise<string[]> {
   const routes = paths.filter((p) => !p.includes(':'))
-  for (const type of ['portfolio', 'articles'] as const) {
+  for (const type of ['apps', 'portfolio', 'articles'] as const) {
     const page = await fetchPage(type)
     const items = page.sections.find((s) => Array.isArray(s.items))?.items ?? []
     for (const item of items) routes.push(`/${type}/${item.slug}`)

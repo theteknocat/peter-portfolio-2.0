@@ -7,6 +7,24 @@ export const routes: RouteRecordRaw[] = [
     meta: { transition: 'page' },
   },
   {
+    path: '/apps',
+    component: () => import('@/views/AppsView.vue'),
+    meta: { transition: 'page' },
+  },
+  {
+    path: '/apps/:slug',
+    components: {
+      default: () => import('@/views/AppsView.vue'),
+      modal:   () => import('@/views/AppView.vue'),
+    },
+    meta: { modal: true },
+  },
+  {
+    path: '/ai',
+    component: () => import('@/views/AiView.vue'),
+    meta: { transition: 'page' },
+  },
+  {
     path: '/portfolio',
     component: () => import('@/views/PortfolioView.vue'),
     meta: { transition: 'page' },
