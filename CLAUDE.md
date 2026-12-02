@@ -49,7 +49,7 @@ Flat-file content (YAML/Markdown) — no database.
 │   │   │   └── clippy/
 │   │   ├── composables/  Reusable fetch logic (useContent, useManifest, usePageConfig)
 │   │   ├── types/        TypeScript interfaces (portfolio.ts, article.ts, experience.ts, page.ts)
-│   │   ├── views/        Route-level page components
+│   │   ├── views/        Route-level components; PageView is the generic list/text page
 │   │   ├── router/       index.ts
 │   │   ├── App.vue
 │   │   ├── main.ts
@@ -216,6 +216,9 @@ template. See `content/sections/portfolio/intro.yaml` + `intro.md` for the refer
 ---
 
 ## Apps & AI pages
+
+All list/text pages share `PageView.vue` (routes in `router/index.ts` pass `page` as a prop). Page
+title/description: `content/pages/{page}.yaml`; sections: `api/layouts/{page}.yaml`.
 
 `/apps` (index) and `/apps/:slug` (modal detail, same pattern as portfolio) are driven by
 `content/apps/{slug}.yaml` + sibling `.md`, listed in `content/manifests/apps.yaml`; layouts in
