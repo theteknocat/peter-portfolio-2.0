@@ -123,10 +123,18 @@ visible behind the overlay:
 
 ```text
 /                  → { default: HomeView }
-/portfolio         → { default: PortfolioView }
-/portfolio/:slug   → { default: PortfolioView, modal: PortfolioItemView }
-/articles/:slug    → { default: ArticlesView,  modal: ArticleView }
+/portfolio         → { default: PageView (page: 'portfolio') }
+/portfolio/:slug   → { default: PageView (page: 'portfolio'), modal: PortfolioItemView }
+/articles/:slug    → { default: PageView (page: 'articles'),  modal: ArticleView }
 ```
+
+`PageView` is the one generic view for every list/text page (portfolio, articles,
+experience, apps, ai). The router builds those routes with two small helpers and passes
+`page` as a **route prop**, not via `route.meta`: while a modal is open the background
+page stays mounted but the active route record changes, so `meta` would change under it.
+Heading and SEO text come from `content/pages/{page}.yaml` (`title`, `description`),
+returned as `meta` by `/api/page/{page}`; the sections come from the layout. Layouts stay
+pure structure. A page with no `pages` file falls back to its capitalised name.
 
 `meta.modal: true` flags modal routes. Navigating directly to a detail URL still
 shows the parent listing behind, because the parent is the route's `default`
