@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.1](https://github.com/theteknocat/peter-portfolio-2.0/compare/v1.6.0...v1.6.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **deps:** update Composer packages, clearing symfony/yaml and php_codesniffer advisories ([b67d7ec](https://github.com/theteknocat/peter-portfolio-2.0/commit/b67d7ec6f3cec5b001b4e913c915f1b0fb01117c))
+
 ## [1.6.0](https://github.com/theteknocat/peter-portfolio-2.0/compare/v1.5.0...v1.6.0) (2026-12-03)
 
 
