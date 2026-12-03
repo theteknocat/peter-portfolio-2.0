@@ -162,9 +162,14 @@ Bootstrap's RFS system, colours become resolved hex values, etc. The SCSS source
 
 ### Project Docs
 
+This repo is public. `docs/` is for material that's fine to publish and shows how the work is planned.
+Plans, audits or notes with server config, employer/client details, other people's names or anything
+else that shouldn't be public go in `.local/docs/` (gitignored, local only).
+
 - `docs/architecture.md` — current structure, key concepts, SEO/SSG, deploy, deferred plans
 - `docs/typescript-vue-concepts.md` — TS/Vue concepts checklist (tick off as covered)
 - `docs/clippy-companion.md` — Clippy feature: frontend API + Claude API back-end design
+- `.local/docs/image-resizing-plan.md` — on-demand image resizing (planned); **remind Peter of its deploy checklist (nginx rule) when deploying it**
 
 ---
 
