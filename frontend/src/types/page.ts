@@ -21,7 +21,17 @@ export interface ResolvedSection {
   items?: Record<string, unknown>[]
 }
 
+/** Page-level metadata from `content/pages/{page}.yaml`. */
+export interface PageMeta {
+  /** Main page heading, also used for the browser title. */
+  title?: string
+  /** Meta description for search and social cards. */
+  description?: string
+}
+
 export interface PageData {
   page: string
+  /** Null when the page has no `content/pages/{page}.yaml`. */
+  meta: PageMeta | null
   sections: ResolvedSection[]
 }

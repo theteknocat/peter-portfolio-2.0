@@ -25,6 +25,13 @@ async function fetchPage(page: string): Promise<{ sections: Array<{ template: st
   return res.json()
 }
 
+/** Fetch every item of a content type. Apps have no index page; the home page lists them all. */
+async function fetchItems(type: 'apps' | 'portfolio' | 'articles') {
+  const page = await fetchPage(type === 'apps' ? 'home' : type)
+  const list = page.sections.find((s) => (type === 'apps' ? s.template === 'featured-apps' : Array.isArray(s.items)))
+  return list?.items ?? []
+}
+
 /** Inject a JSON-LD block into a prerendered HTML file's <head>, if it exists. */
 function injectJsonLd(htmlPath: string, data: Record<string, unknown>): void {
   if (!existsSync(htmlPath)) return
@@ -49,14 +56,25 @@ async function injectStructuredData(outDir: string): Promise<void> {
     knowsAbout: (skills?.skills as Array<{ label: string }> | undefined)?.map((s) => s.label),
   })
 
-  for (const type of ['portfolio', 'articles'] as const) {
-    const page = await fetchPage(type)
-    const items = page.sections.find((s) => Array.isArray(s.items))?.items ?? []
-
-    for (const item of items) {
+  for (const type of ['apps', 'portfolio', 'articles'] as const) {
+    for (const item of await fetchItems(type)) {
       const url = `${SITE_URL}/${type}/${item.slug}`
       const jsonLd =
-        type === 'portfolio'
+        type === 'apps'
+          ? {
+              '@context': 'https://schema.org',
+              '@type': 'SoftwareApplication',
+              name: item.title,
+              description: item.summary ?? item.tagline,
+              url,
+              applicationCategory: 'UtilitiesApplication',
+              operatingSystem: (item.platforms as string[] | undefined)?.join(', '),
+              downloadUrl: (item.downloads as Array<{ url: string }> | undefined)?.[0]?.url,
+              license: item.license === 'MIT' ? 'https://opensource.org/license/mit' : undefined,
+              offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+              author: AUTHOR,
+            }
+          : type === 'portfolio'
           ? {
               '@context': 'https://schema.org',
               '@type': 'CreativeWork',
@@ -83,11 +101,9 @@ async function injectStructuredData(outDir: string): Promise<void> {
 
 /** Add `/portfolio/{slug}` and `/articles/{slug}` for every item so vite-ssg prerenders them. */
 async function includedRoutes(paths: string[]): Promise<string[]> {
-  const routes = paths.filter((p) => !p.includes(':'))
-  for (const type of ['portfolio', 'articles'] as const) {
-    const page = await fetchPage(type)
-    const items = page.sections.find((s) => Array.isArray(s.items))?.items ?? []
-    for (const item of items) routes.push(`/${type}/${item.slug}`)
+  const routes = paths.filter((p) => !p.includes(':') && p !== '/apps') // /apps is only a redirect
+  for (const type of ['apps', 'portfolio', 'articles'] as const) {
+    for (const item of await fetchItems(type)) routes.push(`/${type}/${item.slug}`)
   }
   return routes
 }

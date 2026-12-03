@@ -49,7 +49,7 @@ Flat-file content (YAML/Markdown) — no database.
 │   │   │   └── clippy/
 │   │   ├── composables/  Reusable fetch logic (useContent, useManifest, usePageConfig)
 │   │   ├── types/        TypeScript interfaces (portfolio.ts, article.ts, experience.ts, page.ts)
-│   │   ├── views/        Route-level page components
+│   │   ├── views/        Route-level components; PageView is the generic list/text page
 │   │   ├── router/       index.ts
 │   │   ├── App.vue
 │   │   ├── main.ts
@@ -102,6 +102,7 @@ Page navigation is tracked automatically; don't call `umami.track()` for pagevie
 
 - Plain clicks: `data-umami-event="name"` (+ `data-umami-event-<prop>` for properties) in the template.
 - Script-driven events (drag, game state): `trackEvent()` from `@/utils/analytics` (SSR/ad-block safe).
+- `app-download` (props `app`, `link`) and `app-source` (prop `app`) on the app detail buttons.
 - Current events: `clippy-dismiss`, `clippy-summon`, `skills-tier` (prop `tier`), `skills-shuffle`,
   `skills-reset`, `skills-drag`, `skills-solved` (manual puzzle completion only, not Reset).
 
@@ -211,6 +212,22 @@ sibling `.md` as the body — `PageHandler` calls the same method for sections a
 portfolio/article items, so this applies uniformly across both. Don't inline `body: |-` in the
 yaml for markdown content — that pattern only exists for `home-intro.yaml`'s non-markdown `intro`
 template. See `content/sections/portfolio/intro.yaml` + `intro.md` for the reference example.
+
+---
+
+## Apps & AI pages
+
+All list/text pages share `PageView.vue` (routes in `router/index.ts` pass `page` as a prop). Page
+title/description: `content/pages/{page}.yaml`; sections: `api/layouts/{page}.yaml`.
+
+There's no apps index page: the home `featured-apps` section lists every published app (also the
+build's source for app routes/JSON-LD). `/apps/:slug` (modal over HomeView) is driven by
+`content/apps/{slug}.yaml` + sibling `.md`, listed in `content/manifests/apps.yaml`. Promotional detail view is `AppView.vue` (features with Lucide `icon` names
+mapped in that file, carousel via `type="apps"`, "built with AI" note). Download buttons point at
+GitHub `/releases/latest`; `version` is added by `GitHubReleaseService` (cached in `api/var/cache/github`,
+1h, last value kept on failure), never stored in content. `/ai` is a text page from
+`content/sections/ai/`. Home gets `featured-apps` via `content/sections/home/featured-apps.yaml`.
+Screenshots: `frontend/public/images/content/apps/{slug}/`. Plan: `docs/apps-and-learning-plan.md`.
 
 ---
 

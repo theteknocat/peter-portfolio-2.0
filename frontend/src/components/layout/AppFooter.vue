@@ -1,9 +1,10 @@
 <script setup lang="ts">
-// Site footer: copyright year (auto-updating) + social icon links + a button
-// to summon Clippy back once he's been dismissed.
+// Site footer: social icon links, a button to summon Clippy back once he's been
+// dismissed, a link to the AI page and the copyright year (auto-updating).
 import { computed } from 'vue'
+import { RouterLink } from 'vue-router'
 import { siDrupal, siGithub } from 'simple-icons'
-import { LoaderCircle, Paperclip } from '@lucide/vue'
+import { LoaderCircle, Paperclip, Sparkles } from '@lucide/vue'
 import { stripTitle } from '@/utils/svg'
 import { useClippy } from '@/composables/useClippy'
 
@@ -39,16 +40,22 @@ const { dismissed, allowed, summoning, summon } = useClippy()
              while summoning so it doesn't vanish during his reveal delay. -->
         <template v-if="allowed && (dismissed || summoning)">
           <span class="footer-divider" aria-hidden="true" />
-          <button type="button" class="summon-clippy social-link link-poly link-poly--slash shape-jitter" :disabled="summoning" data-umami-event="clippy-summon" @click="summon">
+          <button type="button" class="summon-clippy footer-text-link social-link link-poly link-poly--slash shape-jitter" :disabled="summoning" data-umami-event="clippy-summon" @click="summon">
             <LoaderCircle v-if="summoning" class="summon-spinner" :size="18" />
             <Paperclip v-else class="summon-icon" :size="18" />
             <span>{{ summoning ? 'Summoning…' : 'Need a hand?' }}</span>
           </button>
         </template>
       </div>
-      <p class="copyright text-sm m-0">
-        Copyright &copy; {{ currentYear }} Peter Epp
-      </p>
+      <div class="flex flex-col items-center gap-3 md:flex-row md:gap-6">
+        <RouterLink to="/ai" class="footer-text-link social-link link-poly link-poly--slash shape-jitter">
+          <Sparkles :size="18" aria-hidden="true" />
+          <span>How I Build with AI</span>
+        </RouterLink>
+        <p class="copyright text-sm m-0">
+          Copyright &copy; {{ currentYear }} Peter Epp
+        </p>
+      </div>
     </div>
   </footer>
 </template>
@@ -125,17 +132,17 @@ footer {
   background: var(--color-primary);
 }
 
-/* Same look as a social link, but it carries a text label so the big
-   scale(1.3) hover would be too much — dial it back. */
-.summon-clippy {
+/* Same look as a social link, but with a text label, so the big scale(1.3)
+   hover would be too much — dial it back. */
+.footer-text-link {
   gap: 0.4rem;
   font-size: 0.95rem;
   white-space: nowrap;
   cursor: pointer;
 }
 
-.summon-clippy:hover,
-.summon-clippy:focus-visible {
+.footer-text-link:hover,
+.footer-text-link:focus-visible {
   transform: scale(1.05);
 }
 
