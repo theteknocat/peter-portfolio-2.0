@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.0](https://github.com/theteknocat/peter-portfolio-2.0/compare/v1.5.0...v1.6.0) (2026-12-03)
+
+
+### Features
+
+* resize content images on demand ([3c1ce10](https://github.com/theteknocat/peter-portfolio-2.0/commit/3c1ce10c5ad908c018d201035bba49c9f115d1d3))
+
 ## [1.5.0](https://github.com/theteknocat/peter-portfolio-2.0/compare/v1.4.0...v1.5.0) (2026-12-03)
 
 
