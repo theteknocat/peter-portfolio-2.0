@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.2](https://github.com/theteknocat/peter-portfolio-2.0/compare/v1.6.1...v1.6.2) (2026-12-03)
+
+
+### Bug Fixes
+
+* **frontend:** load only the common highlight.js languages to shrink the Markdown chunk ([e11d7be](https://github.com/theteknocat/peter-portfolio-2.0/commit/e11d7bebd4c141cf7468792d2a1b679d7cdbc96b))
+
 ## [1.6.1](https://github.com/theteknocat/peter-portfolio-2.0/compare/v1.6.0...v1.6.1) (2026-12-03)
 
 
