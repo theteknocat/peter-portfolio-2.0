@@ -47,7 +47,8 @@ class PageHandler
      *   Route arguments. Expects 'page'.
      *
      * @return ResponseInterface
-     *   JSON response containing the fully-resolved page data.
+     *   JSON response containing the fully-resolved page data, including the
+     *   page's metadata from content/pages/{page}.yaml (null when absent).
      *
      * @throws HttpNotFoundException
      *   When no layout exists for the requested page name.
@@ -72,8 +73,12 @@ class PageHandler
             }
         }
 
+        // Page-level metadata (title, description) is content, not layout: it
+        // lives in content/pages/{page}.yaml and is optional.
+        $meta = $this->contentService->getItem('pages', $page);
+
         $response->getBody()->write(
-            json_encode(['page' => $page, 'sections' => $sections], JSON_THROW_ON_ERROR)
+            json_encode(['page' => $page, 'meta' => $meta, 'sections' => $sections], JSON_THROW_ON_ERROR)
         );
 
         return $response->withHeader('Content-Type', 'application/json');

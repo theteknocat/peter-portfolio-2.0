@@ -33,3 +33,6 @@ frontend/public/images/content/
 # OS
 .DS_Store
 Thumbs.db
+
+# Playwright MCP output (screenshots, snapshots, logs)
+.playwright-mcp/

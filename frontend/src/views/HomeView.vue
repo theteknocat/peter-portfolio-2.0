@@ -4,11 +4,12 @@
  * section dynamically by mapping section.template to the appropriate component.
  */
 import { type Component, computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
-import { Briefcase, Newspaper, Joystick, Trophy } from '@lucide/vue'
+import { AppWindow, Briefcase, Newspaper, Joystick, Trophy } from '@lucide/vue'
 import { usePageData } from '@/composables/usePageData'
 import { useSeo } from '@/composables/useSeo'
 import PageTitle from '@/components/ui/PageTitle.vue'
 import IntroTerminal from '@/components/home/IntroTerminal.vue'
+import FeaturedAppsSection from '@/components/home/FeaturedAppsSection.vue'
 import FeaturedPortfolioSection from '@/components/home/FeaturedPortfolioSection.vue'
 import FeaturedArticlesSection from '@/components/home/FeaturedArticlesSection.vue'
 import SkillsSection from '@/components/home/SkillsSection.vue'
@@ -26,6 +27,7 @@ useSeo({
 const sectionComponents: Record<string, Component> = {
   'intro': IntroTerminal,
   'experience-stats': ExperienceStatsSection,
+  'featured-apps': FeaturedAppsSection,
   'featured-portfolio': FeaturedPortfolioSection,
   'featured-articles': FeaturedArticlesSection,
   'skills': SkillsSection,
@@ -51,6 +53,7 @@ const introTitle = computed(
 // Sections without a registered icon or without a content title get no nav button.
 const navIcons: Record<string, Component> = {
   'experience-stats':   Trophy,
+  'featured-apps':      AppWindow,
   'featured-portfolio': Briefcase,
   'featured-articles':  Newspaper,
   'skills':             Joystick,
