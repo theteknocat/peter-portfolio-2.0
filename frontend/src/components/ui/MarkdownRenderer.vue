@@ -7,7 +7,8 @@
 import { computed, nextTick, onUnmounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { marked, Renderer } from 'marked'
-import hljs from 'highlight.js'
+// The common set only: the full package adds every language, about 260 kB gzipped.
+import hljs from 'highlight.js/lib/common'
 import { attachTooltip, resolveTooltipText } from '@/directives/tooltip'
 
 // Custom renderer — configured once at module level.
