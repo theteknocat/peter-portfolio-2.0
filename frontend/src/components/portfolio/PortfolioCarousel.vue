@@ -9,6 +9,7 @@
 import { computed, nextTick, onUnmounted, ref, watch } from 'vue'
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from '@lucide/vue'
 import type { PortfolioImage, PortfolioSlideEntry } from '@/types/portfolio'
+import { contentImageUrl, type ImagePreset } from '@/utils/images'
 
 const props = defineProps<{
   images: PortfolioSlideEntry[]
@@ -146,9 +147,19 @@ function normalizeSlide(entry: PortfolioSlideEntry): NormalizedSlide {
 
 const slides = computed(() => props.images.map(normalizeSlide))
 
-/** Build the served URL for a screenshot from its bare filename. */
-function imageUrl(src: string): string {
-  return `/images/content/${props.type ?? 'portfolio'}/${props.slug}/${src}`
+/** Build the URL of a screenshot, resized to a preset, from its bare filename. */
+function imageUrl(src: string, preset: ImagePreset): string {
+  return contentImageUrl(props.type ?? 'portfolio', props.slug, src, preset)
+}
+
+/** The two slide widths, so the browser picks what suits the screen. */
+function imageSrcset(src: string): string {
+  return `${imageUrl(src, 'slide-sm')} 800w, ${imageUrl(src, 'slide')} 1400w`
+}
+
+/** Rendered width hint for `srcset`; grouped images share the row from `md` up. */
+function imageSizes(count: number): string {
+  return `(min-width: 768px) calc(min(80vw, 67rem) / ${count}), 90vw`
 }
 
 /** Smooth-scroll to a slide by index, clamped to the valid range. */
@@ -181,7 +192,15 @@ function onScroll(): void {
           :ref="(el) => { subTracks[i] = el as HTMLElement | null }"
           @scroll="onSubScroll(i, $event)"
         >
-          <img v-for="(img, gi) in slide.images" :key="gi" :src="imageUrl(img.src)" :alt="img.alt" loading="lazy" />
+          <img
+            v-for="(img, gi) in slide.images"
+            :key="gi"
+            :src="imageUrl(img.src, 'slide')"
+            :srcset="imageSrcset(img.src)"
+            :sizes="imageSizes(slide.images.length)"
+            :alt="img.alt"
+            loading="lazy"
+          />
         </div>
       </div>
     </div>

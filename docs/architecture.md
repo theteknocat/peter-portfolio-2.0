@@ -105,6 +105,11 @@ GET /api/content/{type}/{slug}
 
 GET /api/clippy/quips/{scope}
   Clippy's contextual lines for a page scope (see clippy-companion.md).
+
+GET /images/content/{type}/{slug}/{preset}/{name}.jpg
+  A resized copy of a content image (preset card | slide-sm | slide), created on
+  first request and cached under api/var/cache so nginx can serve it directly.
+  The front-end deploy clears the cache.
 ```
 
 Handlers in `api/src/Handlers/`, business logic in `api/src/Services/`

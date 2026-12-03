@@ -169,7 +169,7 @@ else that shouldn't be public go in `.local/docs/` (gitignored, local only).
 - `docs/architecture.md` — current structure, key concepts, SEO/SSG, deploy, deferred plans
 - `docs/typescript-vue-concepts.md` — TS/Vue concepts checklist (tick off as covered)
 - `docs/clippy-companion.md` — Clippy feature: frontend API + Claude API back-end design
-- `.local/docs/image-resizing-plan.md` — on-demand image resizing (planned); **remind Peter of its deploy checklist (nginx rule) when deploying it**
+- `.local/docs/image-resizing-plan.md` — on-demand image resizing; **until it's deployed, remind Peter of its deploy checklist (nginx rule)**
 
 ---
 
@@ -237,6 +237,12 @@ Screenshots: `frontend/public/images/content/apps/{slug}/`. Plan: `docs/apps-and
 ---
 
 ## Content Images
+
+Cards and carousels request resized JPEGs through `contentImageUrl()` (`utils/images.ts`):
+`/images/content/{type}/{slug}/{card|slide-sm|slide}/{name}.jpg`. nginx serves the cached file from
+`api/var/cache/images/`, else `ImageHandler` → `ImageResizeService` (Intervention, GD) creates it.
+Originals aren't re-checked: `deploy-frontend` clears the cache; locally delete that folder after
+replacing a screenshot. Self-check: `api/tests/image_resize_check.php`.
 
 Portfolio item screenshots live in `frontend/public/images/content/portfolio/{slug}/`.
 

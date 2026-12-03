@@ -8,6 +8,7 @@ import { RouterLink } from 'vue-router'
 import type { AppItem } from '@/types/app'
 import type { PortfolioImage } from '@/types/portfolio'
 import TechBadge from '@/components/ui/TechBadge.vue'
+import { contentImageUrl } from '@/utils/images'
 
 const props = defineProps<{ item: AppItem }>()
 
@@ -23,7 +24,7 @@ const cover = computed<PortfolioImage | undefined>(() => {
   <RouterLink :to="`/apps/${item.slug}`" class="card-link app-card flex flex-col shape-chamfer shape-jitter">
     <img
       v-if="cover"
-      :src="`/images/content/apps/${item.slug}/${cover.src}`"
+      :src="contentImageUrl('apps', item.slug, cover.src, 'card')"
       :alt="cover.alt"
       class="app-cover"
       loading="lazy"

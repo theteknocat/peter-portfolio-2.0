@@ -14,4 +14,8 @@ rsync -az --delete --info=progress2 \
   --rsync-path="sudo -u webuser rsync" \
   dist-prod/ peter:/var/www/vhosts/portfolio-site/dist/
 
+# Resized images are never checked against their originals, so drop them all.
+# After the sync, or a visitor could re-cache an old original in the gap.
+ssh peter "sudo -u webuser rm -rf /var/www/vhosts/portfolio-site/api/var/cache/images"
+
 echo "Frontend deployed."

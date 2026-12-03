@@ -148,6 +148,11 @@ export default defineConfig({
         target: 'http://localhost:80',
         changeOrigin: true,
       },
+      // Resized content images only; originals are still served from public/.
+      '^/images/content/(apps|portfolio)/[^/]+/(card|slide-sm|slide)/[^/]+\\.jpg$': {
+        target: 'http://localhost:80',
+        changeOrigin: true,
+      },
     },
   },
 })
