@@ -1,13 +1,12 @@
 <script setup lang="ts">
 /**
- * Promotional card for an app: screenshot, name, tagline and status.
+ * Promotional card for an app: screenshot, name, version and tagline.
  * Links to the modal route `/apps/:slug`.
  */
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import type { AppItem } from '@/types/app'
 import type { PortfolioImage } from '@/types/portfolio'
-import StatusBadge from '@/components/apps/StatusBadge.vue'
 import TechBadge from '@/components/ui/TechBadge.vue'
 
 const props = defineProps<{ item: AppItem }>()
@@ -29,9 +28,9 @@ const cover = computed<PortfolioImage | undefined>(() => {
       class="app-cover"
       loading="lazy"
     />
-    <div class="flex items-center justify-between gap-3 mb-2">
+    <div class="flex items-baseline justify-between gap-3 mb-2">
       <h2 class="card-title m-0">{{ item.title }}</h2>
-      <StatusBadge :status="item.status" />
+      <span v-if="item.version" class="app-version">{{ item.version }}</span>
     </div>
     <p class="card-summary grow">{{ item.tagline }}</p>
     <ul v-if="item.tags?.length" class="tag-list justify-center mt-3">
@@ -41,6 +40,11 @@ const cover = computed<PortfolioImage | undefined>(() => {
 </template>
 
 <style scoped>
+.app-version {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
 .app-cover {
   width: 100%;
   aspect-ratio: 16 / 10;

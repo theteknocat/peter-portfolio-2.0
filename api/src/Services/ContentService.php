@@ -11,15 +11,20 @@ use Symfony\Component\Yaml\Yaml;
  *
  * Content lives at {contentPath}/{type}/{slug}.yaml. An optional sibling
  * {slug}.md file, when present, is attached as a 'body' string (raw Markdown).
+ * Apps also get a 'version' from their GitHub repository's latest release.
  */
 class ContentService
 {
     /**
      * @param string $contentPath
      *   Absolute path to the content root directory (from CONTENT_PATH env var).
+     * @param GitHubReleaseService $releases
+     *   Looks up the current version of an app.
      */
-    public function __construct(private readonly string $contentPath)
-    {
+    public function __construct(
+        private readonly string $contentPath,
+        private readonly GitHubReleaseService $releases,
+    ) {
     }
 
     /**
@@ -48,6 +53,10 @@ class ContentService
         $mdPath = "{$this->contentPath}/{$type}/{$slug}.md";
         if (file_exists($mdPath)) {
             $data['body'] = file_get_contents($mdPath) ?: '';
+        }
+
+        if ($type === 'apps' && isset($data['repo'])) {
+            $data['version'] = $this->releases->latestVersion((string) $data['repo']);
         }
 
         return $data;

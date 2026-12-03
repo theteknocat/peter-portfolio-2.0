@@ -34,8 +34,17 @@ export const routes: RouteRecordRaw[] = [
     component: () => import('@/views/HomeView.vue'),
     meta: { transition: 'page' },
   },
-  page('/apps', 'apps'),
-  pageWithModal('/apps', 'apps', () => import('@/views/AppView.vue')),
+  // Apps are listed on the home page only, so their modal sits over HomeView.
+  // The /apps redirect is where closing a directly-loaded app modal lands.
+  {
+    path: '/apps/:slug',
+    components: {
+      default: () => import('@/views/HomeView.vue'),
+      modal: () => import('@/views/AppView.vue'),
+    },
+    meta: { modal: true },
+  },
+  { path: '/apps', redirect: '/' },
   page('/ai', 'ai'),
   page('/portfolio', 'portfolio'),
   pageWithModal('/portfolio', 'portfolio', () => import('@/views/PortfolioItemView.vue')),

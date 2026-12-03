@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Services\ClippyService;
 use App\Services\ContentService;
+use App\Services\GitHubReleaseService;
 use App\Services\ManifestService;
 use App\Services\PageLayoutService;
 use Psr\Container\ContainerInterface;
@@ -12,7 +13,7 @@ $contentPath = __DIR__ . '/../../content';
 
 return [
     ContentService::class => static function () use ($contentPath): ContentService {
-        return new ContentService($contentPath);
+        return new ContentService($contentPath, new GitHubReleaseService(__DIR__ . '/../var/cache/github'));
     },
 
     ClippyService::class => static function (ContainerInterface $c): ClippyService {
