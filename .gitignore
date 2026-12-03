@@ -8,6 +8,8 @@ frontend/node_modules/
 # Build output
 frontend/dist/
 frontend/dist-prod/
+# Where the front-end deploy lands in the server's clone
+/dist/
 
 # Environment files
 api/.env
