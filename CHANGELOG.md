@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.3](https://github.com/theteknocat/peter-portfolio-2.0/compare/v1.6.2...v1.6.3) (2026-12-03)
+
+
+### Bug Fixes
+
+* **api:** link app downloads to the latest release file when its name changes ([e33f978](https://github.com/theteknocat/peter-portfolio-2.0/commit/e33f978446dfbdfc0aef24931345d3375d80956e))
+
 ## [1.6.2](https://github.com/theteknocat/peter-portfolio-2.0/compare/v1.6.1...v1.6.2) (2026-12-03)
 
 
