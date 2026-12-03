@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.5.0](https://github.com/theteknocat/peter-portfolio-2.0/compare/v1.4.0...v1.5.0) (2026-12-03)
+
+
+### Features
+
+* apps showcase, AI page and generic PageView ([97e95cd](https://github.com/theteknocat/peter-portfolio-2.0/commit/97e95cd5b0b2468fe527f7a2ccd9c835aba9b7ee))
+* **frontend:** add apps showcase pages and How I Build with AI page ([f235449](https://github.com/theteknocat/peter-portfolio-2.0/commit/f2354498b212868f44b88a5b15f585ce52bffd49))
+* refine app pages and show versions from GitHub ([c341656](https://github.com/theteknocat/peter-portfolio-2.0/commit/c3416566a6f8e09ede4141f98fac05ed4a0fa6e4))
+
 ## [1.4.0](https://github.com/theteknocat/peter-portfolio-2.0/compare/v1.3.2...v1.4.0) (2026-11-05)
 
 
