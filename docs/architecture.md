@@ -129,7 +129,7 @@ visible behind the overlay:
 ```
 
 `PageView` is the one generic view for every list/text page (portfolio, articles,
-experience, apps, ai). The router builds those routes with two small helpers and passes
+experience, ai). The router builds those routes with two small helpers and passes
 `page` as a **route prop**, not via `route.meta`: while a modal is open the background
 page stays mounted but the active route record changes, so `meta` would change under it.
 Heading and SEO text come from `content/pages/{page}.yaml` (`title`, `description`),

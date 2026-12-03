@@ -64,7 +64,6 @@ onUnmounted(() => mq?.removeEventListener('change', onMqChange))
           >
             <X :size="20" />
           </button>
-          <RouterLink to="/apps" class="nav-link link-poly link-poly--slash shape-jitter">Apps</RouterLink>
           <RouterLink to="/portfolio" class="nav-link link-poly link-poly--slash shape-jitter">Portfolio</RouterLink>
           <RouterLink to="/articles" class="nav-link link-poly link-poly--slash shape-jitter">Articles</RouterLink>
           <RouterLink to="/experience" class="nav-link link-poly link-poly--slash shape-jitter">Experience</RouterLink>

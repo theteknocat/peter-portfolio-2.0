@@ -220,11 +220,12 @@ template. See `content/sections/portfolio/intro.yaml` + `intro.md` for the refer
 All list/text pages share `PageView.vue` (routes in `router/index.ts` pass `page` as a prop). Page
 title/description: `content/pages/{page}.yaml`; sections: `api/layouts/{page}.yaml`.
 
-`/apps` (index) and `/apps/:slug` (modal detail, same pattern as portfolio) are driven by
-`content/apps/{slug}.yaml` + sibling `.md`, listed in `content/manifests/apps.yaml`; layouts in
-`api/layouts/apps.yaml`. Promotional detail view is `AppView.vue` (features with Lucide `icon` names
+There's no apps index page: the home `featured-apps` section lists every published app (also the
+build's source for app routes/JSON-LD). `/apps/:slug` (modal over HomeView) is driven by
+`content/apps/{slug}.yaml` + sibling `.md`, listed in `content/manifests/apps.yaml`. Promotional detail view is `AppView.vue` (features with Lucide `icon` names
 mapped in that file, carousel via `type="apps"`, "built with AI" note). Download buttons point at
-GitHub `/releases/latest`, so no version number is stored. `/ai` is a text page from
+GitHub `/releases/latest`; `version` is added by `GitHubReleaseService` (cached in `api/var/cache/github`,
+1h, last value kept on failure), never stored in content. `/ai` is a text page from
 `content/sections/ai/`. Home gets `featured-apps` via `content/sections/home/featured-apps.yaml`.
 Screenshots: `frontend/public/images/content/apps/{slug}/`. Plan: `docs/apps-and-learning-plan.md`.
 

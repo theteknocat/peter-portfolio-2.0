@@ -14,7 +14,6 @@ import { useSectionComponents } from '@/composables/useSectionComponents'
 import PageTitle from '@/components/ui/PageTitle.vue'
 import ContentCard from '@/components/ui/ContentCard.vue'
 import TextSection from '@/components/sections/TextSection.vue'
-import AppsListSection from '@/components/apps/AppsListSection.vue'
 import ArticleListSection from '@/components/articles/ArticleListSection.vue'
 import ExperienceTimelineSection from '@/components/experience/ExperienceTimelineSection.vue'
 import PortfolioListSection from '@/components/portfolio/PortfolioListSection.vue'
@@ -34,7 +33,6 @@ useSeo({
 
 const { resolveSection } = useSectionComponents({
   text: TextSection,
-  'apps-list': AppsListSection,
   'article-list': ArticleListSection,
   'experience-timeline': ExperienceTimelineSection,
   'portfolio-list': PortfolioListSection,
