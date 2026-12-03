@@ -11,7 +11,8 @@ use Symfony\Component\Yaml\Yaml;
  *
  * Content lives at {contentPath}/{type}/{slug}.yaml. An optional sibling
  * {slug}.md file, when present, is attached as a 'body' string (raw Markdown).
- * Apps also get a 'version' from their GitHub repository's latest release.
+ * Apps also get a 'version' from their GitHub repository's latest release, and
+ * a download with an 'asset' suffix is pointed at that release's matching file.
  */
 class ContentService
 {
@@ -19,7 +20,7 @@ class ContentService
      * @param string $contentPath
      *   Absolute path to the content root directory (from CONTENT_PATH env var).
      * @param GitHubReleaseService $releases
-     *   Looks up the current version of an app.
+     *   Looks up the current release of an app.
      */
     public function __construct(
         private readonly string $contentPath,
@@ -56,7 +57,38 @@ class ContentService
         }
 
         if ($type === 'apps' && isset($data['repo'])) {
-            $data['version'] = $this->releases->latestVersion((string) $data['repo']);
+            $data = $this->withLatestRelease($data);
+        }
+
+        return $data;
+    }
+
+    /**
+     * Add an app's current version and resolve its release file downloads.
+     *
+     * A download such as `{asset: .flatpak, url: ...}` covers filenames that
+     * change every release. Its 'url' stays as the fallback when the release
+     * is unknown or has no file ending that way.
+     *
+     * @param array<string, mixed> $data
+     *   The parsed app, including its 'repo' URL.
+     *
+     * @return array<string, mixed>
+     *   The app with 'version' set and matching download URLs replaced.
+     */
+    private function withLatestRelease(array $data): array
+    {
+        $release = $this->releases->latestRelease((string) $data['repo']);
+        $data['version'] = $release['version'] ?? null;
+
+        foreach ($data['downloads'] ?? [] as $i => $download) {
+            foreach ($release['assets'] ?? [] as $name => $url) {
+                if (!isset($download['asset']) || !str_ends_with((string) $name, (string) $download['asset'])) {
+                    continue;
+                }
+
+                $data['downloads'][$i]['url'] = $url;
+            }
         }
 
         return $data;
