@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.0](https://github.com/theteknocat/peter-portfolio-2.0/compare/v1.6.3...v1.7.0) (2026-12-04)
+
+
+### Features
+
+* **frontend:** list apps as compact rows with icons ([19a9dba](https://github.com/theteknocat/peter-portfolio-2.0/commit/19a9dbab821ea80fc5cbc4000b096292eac56502))
+
 ## [1.6.3](https://github.com/theteknocat/peter-portfolio-2.0/compare/v1.6.2...v1.6.3) (2026-12-03)
 
 
