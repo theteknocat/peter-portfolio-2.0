@@ -22,7 +22,7 @@ const items = (props.section.items ?? []) as unknown as AppItem[]
         <AppWindow :size="24" />
         {{ (props.section.content?.title as string | undefined) ?? 'Apps' }}
       </h2>
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="grid grid-cols-1 gap-4">
         <AppCard v-for="item in items" :key="item.slug" :item="item" />
       </div>
       <p class="mt-4 mb-0 text-sm">

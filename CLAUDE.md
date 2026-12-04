@@ -227,7 +227,7 @@ title/description: `content/pages/{page}.yaml`; sections: `api/layouts/{page}.ya
 
 There's no apps index page: the home `featured-apps` section lists every published app (also the
 build's source for app routes/JSON-LD). `/apps/:slug` (modal over HomeView) is driven by
-`content/apps/{slug}.yaml` + sibling `.md`, listed in `content/manifests/apps.yaml`. Promotional detail view is `AppView.vue` (features with Lucide `icon` names
+`content/apps/{slug}.yaml` + sibling `.md`, listed in `content/manifests/apps.yaml`. Home cards show `icon` (a file in the app's image folder, served as-is); the AI note names `language`. Promotional detail view is `AppView.vue` (features with Lucide `icon` names
 mapped in that file, carousel via `type="apps"`, "built with AI" note). Download buttons point at
 GitHub `/releases/latest`, or set `asset: <suffix>` to link that release file directly; `version` and
 asset URLs are added by `GitHubReleaseService` (cached in `api/var/cache/github`,
@@ -239,8 +239,8 @@ Screenshots: `frontend/public/images/content/apps/{slug}/`. Plan: `docs/apps-and
 
 ## Content Images
 
-Cards and carousels request resized JPEGs through `contentImageUrl()` (`utils/images.ts`):
-`/images/content/{type}/{slug}/{card|slide-sm|slide}/{name}.jpg`. nginx serves the cached file from
+Carousels request resized JPEGs through `contentImageUrl()` (`utils/images.ts`):
+`/images/content/{type}/{slug}/{slide-sm|slide}/{name}.jpg`. nginx serves the cached file from
 `api/var/cache/images/`, else `ImageHandler` → `ImageResizeService` (Intervention, GD) creates it.
 Originals aren't re-checked: `deploy-frontend` clears the cache; locally delete that folder after
 replacing a screenshot. Self-check: `api/tests/image_resize_check.php`.

@@ -41,6 +41,8 @@ import {
   siRust,
   siGtk,
   siFlatpak,
+  siGo,
+  siAlmalinux,
 } from 'simple-icons'
 
 export interface SiIcon {
@@ -80,6 +82,8 @@ export const siIcons: Record<string, SiIcon> = {
   fastapi: siFastapi,
   atari: siAtari,
   rust: siRust,
+  go: siGo,
+  almalinux: siAlmalinux,
   gtk: siGtk,
   flatpak: siFlatpak,
 }

@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Services;
 
-use Intervention\Image\Alignment;
 use Intervention\Image\Drivers\Gd\Driver;
 use Intervention\Image\Encoders\JpegEncoder;
 use Intervention\Image\ImageManager;
@@ -21,7 +20,7 @@ class ImageResizeService
 {
     private const TYPES = ['apps', 'portfolio'];
 
-    private const PRESETS = ['card', 'slide-sm', 'slide'];
+    private const PRESETS = ['slide-sm', 'slide'];
 
     private const SOURCE_EXTENSIONS = ['png', 'jpg', 'jpeg'];
 
@@ -47,7 +46,7 @@ class ImageResizeService
      * @param string $slug
      *   Content item slug.
      * @param string $preset
-     *   One of 'card', 'slide-sm' or 'slide'.
+     *   Either 'slide-sm' or 'slide'.
      * @param string $name
      *   The original's filename without its extension.
      *
@@ -103,7 +102,7 @@ class ImageResizeService
     }
 
     /**
-     * Resize or crop an image for a preset. Images are never enlarged.
+     * Resize an image for a preset. Images are never enlarged.
      *
      * @param string $preset
      *   A validated preset name.
@@ -116,8 +115,6 @@ class ImageResizeService
     private function apply(string $preset, ImageInterface $image): ImageInterface
     {
         return match ($preset) {
-            // Cards are cropped to 16:10 from the top, matching AppCard.vue.
-            'card' => $image->coverDown(800, 500, Alignment::TOP),
             'slide-sm' => $image->scaleDown(width: 800),
             default => $image->scaleDown(width: 1400),
         };

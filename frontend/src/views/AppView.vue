@@ -7,8 +7,8 @@
 import { inject, type Component } from 'vue'
 import { useRoute, RouterLink } from 'vue-router'
 import {
-  Bell, Code, Download, ExternalLink, ListFilter, MessagesSquare, Palette,
-  Paperclip, Radar, Search, ShieldCheck, Sparkles, Stethoscope, Waves,
+  Bell, Code, Database, Download, ExternalLink, Gauge, Globe, KeyRound, ListFilter, MessagesSquare, Palette,
+  Paperclip, Radar, ScrollText, Search, ShieldCheck, Sparkles, Stethoscope, Waves,
 } from '@lucide/vue'
 import { useContent } from '@/composables/useContent'
 import type { AppItem } from '@/types/app'
@@ -25,7 +25,8 @@ inject<() => void>('signalModalReady', () => {})()
 // Lucide components usable as a feature `icon` in YAML. Add an import and an
 // entry here when a new app needs a different one; unknown names get Sparkles.
 const featureIcons: Record<string, Component> = {
-  Bell, ListFilter, MessagesSquare, Palette, Paperclip, Radar, Search, ShieldCheck, Stethoscope, Waves,
+  Bell, Database, Gauge, Globe, KeyRound, ListFilter, MessagesSquare, Palette, Paperclip, Radar, ScrollText,
+  Search, ShieldCheck, Stethoscope, Waves,
 }
 </script>
 
@@ -109,8 +110,8 @@ const featureIcons: Record<string, Component> = {
       <aside v-if="data.built_with_ai" class="ai-note">
         <h3>Built with AI, and checked</h3>
         <p>
-          Every line of {{ data.title }} was written by Claude Code, but I decide what it does, test it on my own
-          machine, and run regular code audits that I publish in the repo. I haven't had a human Rust developer
+          Every line of {{ data.title }} was written by Claude Code, but I decide what it does, test it myself, and
+          run regular code audits that I publish in the repo. I haven't had a human {{ data.language }} developer
           review it yet, and I say so.
           <RouterLink to="/ai">Here's how I work with AI.</RouterLink>
         </p>

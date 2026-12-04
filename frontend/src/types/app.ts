@@ -18,6 +18,10 @@ export interface AppItem {
   title: string
   tagline: string
   summary?: string
+  /** Icon filename in the app's image folder; a generic one shows without it. */
+  icon?: string
+  /** Main programming language, named in the "built with AI" note. */
+  language?: string
   /** Latest GitHub release tag, added by the API. */
   version?: string | null
   /** Honest one-liner about how mature the app is. */

@@ -1,10 +1,10 @@
 /** Resized versions the API can make; keep in step with ImageResizeService.php. */
-export type ImagePreset = 'card' | 'slide-sm' | 'slide'
+export type ImagePreset = 'slide-sm' | 'slide'
 
 /**
  * Builds the URL of a content image at a preset size.
  *
- * `shot.png` at `card` becomes `/images/content/{type}/{slug}/card/shot.jpg`,
+ * `shot.png` at `slide` becomes `/images/content/{type}/{slug}/slide/shot.jpg`,
  * which PHP creates on first request and nginx serves from cache after that.
  * Anything that isn't a PNG or JPEG (SVG, GIF) is served as the original.
  *

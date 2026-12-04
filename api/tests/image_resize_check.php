@@ -26,15 +26,14 @@ $size = static function (string $preset, string $name) use ($service): string {
 };
 
 $checks = [
-    [$size('card', 'Big shot 1.2'), '800x500 image/jpeg'],
     [$size('slide-sm', 'Big shot 1.2'), '800x640 image/jpeg'],
     [$size('slide', 'Big shot 1.2'), '1400x1120 image/jpeg'],
     [$size('slide', 'small'), '400x300 image/jpeg'],
     [$service->resize('apps', 'demo', 'huge', 'small'), null],
-    [$service->resize('other', 'demo', 'card', 'small'), null],
-    [$service->resize('apps', '..', 'card', 'small'), null],
-    [$service->resize('apps', 'demo', 'card', '../demo/small'), null],
-    [$service->resize('apps', 'demo', 'card', 'missing'), null],
+    [$service->resize('other', 'demo', 'slide', 'small'), null],
+    [$service->resize('apps', '..', 'slide', 'small'), null],
+    [$service->resize('apps', 'demo', 'slide', '../demo/small'), null],
+    [$service->resize('apps', 'demo', 'slide', 'missing'), null],
 ];
 
 $failed = 0;
